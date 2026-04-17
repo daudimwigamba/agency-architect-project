@@ -1,6 +1,7 @@
 "use client";
 
 import { LineChart, Line, XAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { Card, CardContent } from "@/components/ui/card";
 
 const data = [
   { name: "Mon", value: 400 },
@@ -14,7 +15,8 @@ const data = [
 
 export default function ChartSection() {
   return (
-    <div className="col-span-2 bg-white p-4 rounded-xl shadow">
+    <Card>
+      <CardContent className="p-6">
       <h2 className="font-semibold mb-4">Revenue Trends</h2>
       <ResponsiveContainer width="100%" height={250}>
         <LineChart data={data}>
@@ -23,6 +25,7 @@ export default function ChartSection() {
           <Line type="monotone" dataKey="value" stroke="#2563eb" />
         </LineChart>
       </ResponsiveContainer>
-    </div>
+      </CardContent>
+    </Card>
   );
 }

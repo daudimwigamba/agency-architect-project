@@ -1,6 +1,6 @@
 import NavigationBar from "./components/NavBar"
 import Header from "./components/Header"
-import Card from "./components/StatCard"
+import StatCard from "./components/StatCard"
 import ChartSection from "./components/ChartSection"
 import TransactionTable from "./components/TransactionTable"
 import List from "./components/List"
@@ -18,20 +18,17 @@ export default function Home()
 
 
     return (
-        <div className="flex min-h-screen bg-gray-100">
-          <NavigationBar/>
-       
-              <main className="flex-1 p-6">
+              <main className="flex-1 p-4 md:p-6">
                 <Header/>
 
                   
-                  <div className="grid grid-cols-4 gap-4 mb-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                     {stats.map((item, index) => (
-                        <Card key={index} {...item}/>
+                        <StatCard key={index} {...item}/>
                     ))}
                   </div>  
                   
-                  <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div className="grid grid-cols-3 gap-6 mb-6">
                       <div className="col-span-2">
                           <ChartSection/>
                       </div>
@@ -39,6 +36,5 @@ export default function Home()
                   </div>  
                   <TransactionTable/>  
               </main>
-        </div>
     )
 }

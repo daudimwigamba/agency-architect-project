@@ -1,3 +1,8 @@
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+
+
 const transactions = [
   {
     entity: "MIXX FINANCIAL",
@@ -24,30 +29,35 @@ const transactions = [
 
 export default function TransactionTable() {
   return (
-    <div className="bg-white p-4 rounded-xl shadow">
-      <h2 className="font-semibold mb-4">Critical Transactions</h2>
-      <table className="w-full text-left">
-        <thead>
-          <tr className="text-gray-500 text-sm">
-            <th>ENTITY</th>
-            <th>TRANSACTION ID</th>
-            <th>STATUS</th>
-            <th>AMOUNT</th>
-            <th>TIMESTAMPS</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Card>
+        <CardContent className="p-4">
+      <h2 className="text-lg font-semibold mb-4">Critical Transactions</h2>
+      <Table>
+        <TableHeader>
+          <TableRow className="hover: bg-muted/50 transition">
+            <TableHead>ENTITY</TableHead>
+            <TableHead>TRANSACTION ID</TableHead>
+            <TableHead>STATUS</TableHead>
+            <TableHead>AMOUNT</TableHead>
+            <TableHead>TIMESTAMPS</TableHead>
+          </TableRow>
+        </TableHeader>
+
+        <TableBody>
           {transactions.map((tx, i) => (
-            <tr key={i} className="border-t">
-              <td>{tx.entity}</td>
-              <td>{tx.id}</td>
-              <td className="text-green-600">{tx.status}</td>
-              <td>{tx.amount}</td>
-              <td>{tx.timestamp}</td>
-            </tr>
+            <TableRow key={i} className="border-t">
+              <TableCell>{tx.entity}</TableCell>
+              <TableCell>{tx.id}</TableCell>
+              <TableCell>
+                <Badge variant="default">{tx.status}</Badge>
+              </TableCell>
+              <TableCell>{tx.amount}</TableCell>
+              <TableCell>{tx.timestamp}</TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
-    </div>
+        </TableBody>
+      </Table>
+      </CardContent>
+    </Card>
   );
 }
